@@ -15,6 +15,7 @@ import ResetPasswordScreen from './src/screens/ResetPasswordScreen';
 import MainTabs from './src/navigation/MainTabs';
 import { navigateForNotification } from './src/services/notifications';
 import { colors } from './src/theme/theme';
+import { useAppUpdates } from './src/services/appUpdates';
 
 const Stack = createNativeStackNavigator();
 
@@ -69,6 +70,7 @@ function NotificationRouter({ navigationRef, navReady }) {
 export default function App() {
   const navigationRef = useNavigationContainerRef();
   const [navReady, setNavReady] = useState(false);
+  useAppUpdates();
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, Inter_900Black, Anton_400Regular });
 
   if (!fontsLoaded) {

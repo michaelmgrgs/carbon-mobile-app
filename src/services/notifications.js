@@ -57,5 +57,7 @@ export function navigateForNotification(navigation, data = {}) {
     navigation.navigate('Main', { screen: 'Home', params: { screen: 'NewsDetail', params: { newsId: data.newsId } } });
   } else if (data.type === 'package_request') {
     navigation.navigate('Main', { screen: 'Home', params: { screen: 'MyRequests' } });
+  } else if (data.type === 'transfer') {
+    navigation.navigate('Main', { screen: 'Home', params: { screen: 'TransferSessions' } });
   }
 }
