@@ -152,9 +152,9 @@ export default function RegisterScreen({ navigation }) {
                 <Input label="First name" value={form.firstName} onChangeText={update('firstName')} autoFocus />
                 <Input label="Last name" value={form.lastName} onChangeText={update('lastName')} />
                 <Input label="Password" value={form.password} onChangeText={update('password')} secureTextEntry textContentType="newPassword" autoComplete="password-new" />
-                <Input label="Phone number (optional)" value={form.phoneNumber} onChangeText={update('phoneNumber')} keyboardType="phone-pad" />
+                <Input label="Phone number" value={form.phoneNumber} onChangeText={update('phoneNumber')} keyboardType="phone-pad" />
 
-                <Text style={styles.label}>Gender (optional)</Text>
+                <Text style={styles.label}>Gender</Text>
                 <Text style={styles.hint}>Helps us plan classes and coaching.</Text>
                 <View style={styles.genderRow}>
                   {['Male', 'Female'].map((g) => (
@@ -168,7 +168,7 @@ export default function RegisterScreen({ navigation }) {
                   ))}
                 </View>
 
-                <Input label="Residential area (optional)" value={form.residentialArea} onChangeText={update('residentialArea')} placeholder="e.g. Maadi" />
+                <Input label="Residential area" value={form.residentialArea} onChangeText={update('residentialArea')} placeholder="e.g. Maadi" />
 
                 <PrimaryButton title="Sign Up" onPress={handleRegister} loading={loading} style={{ marginTop: 8 }} />
               </>
