@@ -140,7 +140,7 @@ export default function TransferSessionsScreen({ navigation }) {
                 <Text style={styles.cardTitle}>No sessions to share</Text>
                 <Text style={styles.muted}>
                   You can share sessions from an active session bundle (like 12 or 20 sessions). Monthly packages, Drop In,
-                  Personal Training and sessions you received from someone else can't be transferred.
+                  Personal Training, corporate packages and sessions you received from someone else can't be transferred.
                 </Text>
               </Card>
             ) : (
