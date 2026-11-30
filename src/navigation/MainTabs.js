@@ -19,6 +19,7 @@ import EditProfileScreen from '../screens/EditProfileScreen';
 import ChangePasswordScreen from '../screens/ChangePasswordScreen';
 import NewsDetailScreen from '../screens/NewsDetailScreen';
 import DeleteAccountScreen from '../screens/DeleteAccountScreen';
+import TransferSessionsScreen from '../screens/TransferSessionsScreen';
 
 const Tab = createBottomTabNavigator();
 const HomeStack = createNativeStackNavigator();
@@ -42,6 +43,7 @@ function HomeStackScreen() {
       <HomeStack.Screen name="MyBookings" component={MyBookingsScreen} />
       <HomeStack.Screen name="MyRequests" component={MyRequestsScreen} />
       <HomeStack.Screen name="SubscriptionHistory" component={SubscriptionHistoryScreen} />
+      <HomeStack.Screen name="TransferSessions" component={TransferSessionsScreen} />
     </HomeStack.Navigator>
   );
 }
@@ -83,6 +85,7 @@ function ProfileStackScreen() {
       <ProfileStack.Screen name="EditProfile" component={EditProfileScreen} />
       <ProfileStack.Screen name="ChangePassword" component={ChangePasswordScreen} />
       <ProfileStack.Screen name="DeleteAccount" component={DeleteAccountScreen} />
+      <ProfileStack.Screen name="TransferSessions" component={TransferSessionsScreen} />
     </ProfileStack.Navigator>
   );
 }

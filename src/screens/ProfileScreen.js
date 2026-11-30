@@ -55,6 +55,7 @@ export default function ProfileScreen({ navigation }) {
             <View>
               <Text style={styles.name}>{user?.firstName} {user?.lastName}</Text>
               <Text style={styles.email}>{user?.email}</Text>
+              {user?.id ? <Text style={styles.memberId}>Member ID: <Text style={styles.memberIdValue}>{user.id}</Text></Text> : null}
             </View>
           </View>
         </Card>
@@ -62,6 +63,7 @@ export default function ProfileScreen({ navigation }) {
         <Text style={styles.sectionLabel}>Account</Text>
         <Card style={{ marginBottom: 20 }}>
           <MenuRow label="Subscription history" onPress={() => navigation.navigate('SubscriptionHistory')} />
+          <MenuRow label="Transfer sessions" onPress={() => navigation.navigate('TransferSessions')} />
           <MenuRow label="My package requests" onPress={() => navigation.navigate('MyRequests')} />
           <MenuRow label="My class bookings" onPress={() => navigation.navigate('MyBookings')} />
           <MenuRow label="Edit profile" onPress={() => navigation.navigate('EditProfile')} />
@@ -123,6 +125,8 @@ const styles = StyleSheet.create({
   avatarText: { color: colors.white, fontWeight: '800', fontSize: 18 },
   name: { color: colors.white, fontSize: 17, fontWeight: '700' },
   email: { color: colors.gray, fontSize: 13, marginTop: 2 },
+  memberId: { color: colors.gray, fontSize: 13, marginTop: 4 },
+  memberIdValue: { color: colors.white, fontWeight: '700' },
   sectionLabel: { color: colors.gray, fontSize: 12, fontWeight: '700', letterSpacing: 0.6, marginBottom: 10, textTransform: 'uppercase' },
   menuRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 14 },
   menuBorder: { borderBottomWidth: 1, borderBottomColor: colors.border },
