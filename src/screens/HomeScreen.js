@@ -15,6 +15,7 @@ import moment, { formatClassDateTime } from '../utils/moment-lite';
 const heroImage = require('../../assets/hero.jpg');
 
 const QUICK_LINKS = [
+  { label: 'Transfer Sessions', icon: 'swap-horizontal-outline', route: 'TransferSessions' },
   { label: 'My Bookings', icon: 'bookmark-outline', route: 'MyBookings' },
   { label: 'My Requests', icon: 'time-outline', route: 'MyRequests' },
   { label: 'Subscription History', icon: 'receipt-outline', route: 'SubscriptionHistory' },
@@ -164,6 +165,12 @@ export default function HomeScreen({ navigation }) {
                       <View style={[styles.progressFill, { width: `${fraction * 100}%` }]} />
                     </View>
                   )}
+                  {s.shareable && (
+                    <TouchableOpacity style={styles.transferBtn} onPress={() => navigation.navigate('TransferSessions')} activeOpacity={0.85}>
+                      <Ionicons name="swap-horizontal-outline" size={16} color={colors.white} />
+                      <Text style={styles.transferBtnText}>TRANSFER SESSIONS</Text>
+                    </TouchableOpacity>
+                  )}
                 </Card>
               );
             })
@@ -230,6 +237,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14, paddingVertical: 9, borderRadius: radius.pill,
   },
   linkChipText: { color: colors.white, fontSize: 12, fontWeight: '600' },
+  transferBtn: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 14,
+    paddingVertical: 11, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.red,
+  },
+  transferBtnText: { color: colors.white, fontSize: 13, fontWeight: '700', letterSpacing: 0.5 },
   sectionTitle: {
     color: colors.gray, fontSize: 13, fontWeight: '700', marginBottom: 12,
     fontFamily: typography.fontFamily.display, letterSpacing: 1,
